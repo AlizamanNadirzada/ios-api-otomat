@@ -1,0 +1,26 @@
+iz: 16000, olay: 510392
+üç değerli hüküm uyuşmazlığı: 0, ihlal yeri uyuşmazlığı: 0
+mutasyon silme: complete=150 open=1374 violation=2476
+mutasyon takas: complete=2422 violation=1578
+mutasyon tekrar: violation=4000
+mutasyon yok: complete=4000
+yanlış alarmların dağılımı (geçerli: 6572, henüz belli değil: 1374):
+  tek otomat: geçerli 5233, henüz belli değil 1205
+
+parametrik otomat
+  eşzamanlılık 1: TP=2197 FP=0 FN=0 TN=1803 tespit=100.0% yanlış pozitif=0.0%
+  eşzamanlılık 2: TP=2049 FP=0 FN=0 TN=1951 tespit=100.0% yanlış pozitif=0.0%
+  eşzamanlılık 4: TP=1907 FP=0 FN=0 TN=2093 tespit=100.0% yanlış pozitif=0.0%
+  eşzamanlılık 8: TP=1901 FP=0 FN=0 TN=2099 tespit=100.0% yanlış pozitif=0.0%
+
+tek otomat
+  eşzamanlılık 1: TP=2197 FP=450 FN=0 TN=1353 tespit=100.0% yanlış pozitif=25.0%
+  eşzamanlılık 2: TP=2045 FP=1866 FN=4 TN=85 tespit=99.8% yanlış pozitif=95.6%
+  eşzamanlılık 4: TP=1905 FP=2055 FN=2 TN=38 tespit=99.9% yanlış pozitif=98.2%
+  eşzamanlılık 8: TP=1900 FP=2067 FN=1 TN=32 tespit=99.9% yanlış pozitif=98.5%
+
+bayrak denetimi
+  eşzamanlılık 1: TP=1056 FP=0 FN=1141 TN=1803 tespit=48.1% yanlış pozitif=0.0%
+  eşzamanlılık 2: TP=952 FP=0 FN=1097 TN=1951 tespit=46.5% yanlış pozitif=0.0%
+  eşzamanlılık 4: TP=858 FP=0 FN=1049 TN=2093 tespit=45.0% yanlış pozitif=0.0%
+  eşzamanlılık 8: TP=886 FP=0 FN=1015 TN=2099 tespit=46.6% yanlış pozitif=0.0%

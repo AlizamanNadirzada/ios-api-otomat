@@ -1,0 +1,60 @@
+{
+  "alphabet": ["login", "request", "response", "error", "cancel", "unauthorized",
+               "refresh", "refresh_ok", "refresh_fail", "retry", "logout"],
+  "sessionEvents": ["login", "refresh", "refresh_ok", "refresh_fail", "logout"],
+  "rules": [
+    {
+      "id": "K1",
+      "title": "Oturum",
+      "message": "Oturum kapalıyken istek, retry veya refresh gönderilemez; login ve logout sırayla gelmelidir.",
+      "regex": "(login (request | retry | refresh)* logout)*",
+      "stateNames": { "Kapali": "", "Acik": "login" }
+    },
+    {
+      "id": "K2",
+      "title": "İstek yaşam döngüsü",
+      "message": "Her istek tam bir sonuç alır; isteksiz veya ikinci bir sonuç geçersizdir.",
+      "regex": "(request (unauthorized retry)* (response | error | cancel | unauthorized (error | cancel)))*",
+      "stateNames": { "Bosta": "", "Bekliyor": "request", "Yanit401": "request unauthorized" }
+    },
+    {
+      "id": "K3",
+      "title": "Token yenileme",
+      "message": "Retry yalnızca 401'den sonra başarılı bir refresh ile ve en çok {maxCount} kez yapılabilir; aynı anda tek refresh çalışır.",
+      "automaton": {
+        "maxCount": 2,
+        "start": "Normal",
+        "accepting": ["Normal", "Arkaplan", "Yetkisiz", "Yenileniyor", "Hazir", "Basarisiz"],
+        "transitions": [
+          { "from": "Normal", "on": ["request", "response", "error", "cancel", "login", "logout"], "to": "Normal", "count": "reset" },
+          { "from": "Normal", "on": ["unauthorized"], "to": "Yetkisiz" },
+          { "from": "Normal", "on": ["refresh"], "to": "Arkaplan" },
+
+          { "from": "Arkaplan", "on": ["request", "response", "error", "cancel"], "to": "Arkaplan", "count": "reset" },
+          { "from": "Arkaplan", "on": ["unauthorized"], "to": "Yenileniyor" },
+          { "from": "Arkaplan", "on": ["refresh_ok"], "to": "Normal" },
+          { "from": "Arkaplan", "on": ["refresh_fail"], "to": "Basarisiz", "count": "reset" },
+          { "from": "Arkaplan", "on": ["login", "logout"], "to": "Normal", "count": "reset" },
+
+          { "from": "Yetkisiz", "on": ["request", "response", "error", "cancel", "login", "logout"], "to": "Normal", "count": "reset" },
+          { "from": "Yetkisiz", "on": ["unauthorized"], "to": "Yetkisiz" },
+          { "from": "Yetkisiz", "on": ["refresh"], "to": "Yenileniyor" },
+
+          { "from": "Yenileniyor", "on": ["request", "response", "error", "cancel"], "to": "Arkaplan", "count": "reset" },
+          { "from": "Yenileniyor", "on": ["unauthorized"], "to": "Yenileniyor" },
+          { "from": "Yenileniyor", "on": ["refresh_ok"], "to": "Hazir" },
+          { "from": "Yenileniyor", "on": ["refresh_fail"], "to": "Basarisiz", "count": "reset" },
+          { "from": "Yenileniyor", "on": ["login", "logout"], "to": "Normal", "count": "reset" },
+
+          { "from": "Hazir", "on": ["retry"], "to": "Normal", "count": "increment" },
+          { "from": "Hazir", "on": ["unauthorized"], "to": "Yetkisiz" },
+          { "from": "Hazir", "on": ["refresh"], "to": "Yenileniyor" },
+          { "from": "Hazir", "on": ["request", "response", "error", "cancel", "login", "logout"], "to": "Normal", "count": "reset" },
+
+          { "from": "Basarisiz", "on": ["response", "error", "cancel", "unauthorized"], "to": "Basarisiz" },
+          { "from": "Basarisiz", "on": ["login", "logout"], "to": "Normal", "count": "reset" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+## Kurallar
+K1 NFA=18 DFA=3 minimal=3
+K2 NFA=30 DFA=4 minimal=4
+K3 NFA=- DFA=17 minimal=14
+   minimal sınıflar: Normal Yetkisiz Arkaplan ∅ Yenileniyor Basarisiz Hazir Normal·1 Yetkisiz·1 Arkaplan·1 Yenileniyor·1 Hazir·1 {Normal·2 Yetkisiz·2 Hazir·2} {Arkaplan·2 Yenileniyor·2}
+
+## K2: NFA-λ -> DFA
+NFA=30 DFA=10 minimal=4
+durum | alt küme boyu | request | response | error | cancel | unauthorized | retry
+*q0 | 3 | q1 | ∅ | ∅ | ∅ | ∅ | ∅
+ q1 | 11 | ∅ | q3 | q4 | q5 | q6 | ∅
+ ∅ | 0 | ∅ | ∅ | ∅ | ∅ | ∅ | ∅
+*q3 | 6 | q1 | ∅ | ∅ | ∅ | ∅ | ∅
+*q4 | 6 | q1 | ∅ | ∅ | ∅ | ∅ | ∅
+*q5 | 5 | q1 | ∅ | ∅ | ∅ | ∅ | ∅
+ q6 | 6 | ∅ | ∅ | q7 | q8 | ∅ | q9
+*q7 | 5 | q1 | ∅ | ∅ | ∅ | ∅ | ∅
+*q8 | 5 | q1 | ∅ | ∅ | ∅ | ∅ | ∅
+ q9 | 10 | ∅ | q3 | q4 | q5 | q6 | ∅
+minimal sınıflar: ["{q0 q3 q4 q5 q7 q8}", "{q1 q9}", "∅", "q6"]
+
+## Çarpım
+k | K3 | kuramsal | erişilebilir | minimal | tablo tam B | tablo minimal B
+0 | 7 | 84 | 54 | 13 | 2376 | 572
+1 | 12 | 144 | 74 | 18 | 3256 | 792
+2 | 17 | 204 | 94 | 23 | 4136 | 1012
+3 | 22 | 264 | 114 | 28 | 5016 | 1232
+4 | 27 | 324 | 134 | 33 | 5896 | 1452
+5 | 32 | 384 | 154 | 38 | 6776 | 1672
+
+## n istek tek otomatta (k = 2)
+n | |Σ| | erişilebilir | minimal | tablo KB
+1 | 11 | 23 | 23 | 1.0
+2 | 17 | 149 | 149 | 9.9
+3 | 23 | 1127 | 1127 | 101.3

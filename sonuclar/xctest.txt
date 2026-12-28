@@ -1,0 +1,7 @@
+swift test -c release (Apple M3, macOS 26.3.1): 15 test, 0 hata
+
+testMonitorThroughput, 100.001 olay, 5 tekrar
+  süre (s):   0.005402 0.005474 0.005449 0.005690 0.005544
+  bellek artışı (kB): 0 16.384 0 0 0
+testEndToEndOverhead, istek başına ortanca (sunucu gecikmesi 0)
+  izleyicisiz 77 µs, izleyicili 165 µs

@@ -1,0 +1,17 @@
+## Olay başına süre (ns), 100001 olay, 11 tekrar: ortanca [en küçük – en büyük]
+adım minimal | 0.37 [0.37 – 0.39]
+adım çarpım | 0.37 [0.37 – 0.39]
+ayrı | 420.04 [418.70 – 603.99]
+minimal | 94.08 [92.37 – 96.58]
+çarpım | 96.06 [93.40 – 103.13]
+
+## Açık istek sayısı
+açık istek | otomat | bayt/istek | istek olayı ns | oturum olayı µs
+100 | çarpım | 72 | 83 | 2.4
+100 | minimal | 72 | 81 | 2.4
+1000 | çarpım | 66 | 96 | 26.6
+1000 | minimal | 66 | 103 | 28.2
+10000 | çarpım | 41 | 119 | 291.9
+10000 | minimal | 41 | 117 | 289.4
+100000 | çarpım | 63 | 86 | 2575.3
+100000 | minimal | 63 | 90 | 2637.4
